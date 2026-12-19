@@ -94,7 +94,7 @@ export function errorKindLabel(kind: ApiErrorKind): string {
   }
 }
 
-const DEFAULT_TIMEOUT_MS = 25000;
+const DEFAULT_TIMEOUT_MS = 35000;
 
 async function request<T>(
   path: string,
@@ -152,11 +152,11 @@ async function request<T>(
 
     if (isCrossOrigin) {
       throw new ApiError(
-        `Browser blocked or could not complete cross-origin request to ${API_CONFIGURED_LABEL}.`,
+        `Could not complete cross-origin request to ${API_CONFIGURED_LABEL}. The backend may be waking up, temporarily unreachable, or blocking ${window.location.origin} via CORS.`,
         0,
-        'cors',
+        'network',
         url,
-        `Ensure FastAPI CORS_ALLOWED_ORIGINS includes "${window.location.origin}" (no trailing slash) and verify the backend service is running and awake.`
+        `Check DevTools → Console/Network for the exact reason. Ensure ${API_BASE_URL}/health loads, Render is awake, and CORS_ALLOWED_ORIGINS includes "${window.location.origin}" (no trailing slash).`
       );
     }
 
@@ -271,7 +271,7 @@ export const api = {
         lastError = err;
         const retryable =
           err instanceof ApiError &&
-          (err.kind === 'timeout' || err.kind === 'unavailable' || err.kind === 'cors');
+          (err.kind === 'timeout' || err.kind === 'unavailable' || err.kind === 'network');
         if (!retryable || attempt === attempts) {
           throw err;
         }

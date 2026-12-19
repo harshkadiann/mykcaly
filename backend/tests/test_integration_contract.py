@@ -287,3 +287,22 @@ def test_ephemeral_sqlite_warning_flag(monkeypatch):
 
     monkeypatch.setenv("DATABASE_URL", "postgresql://user:pass@host:5432/caloriq")
     assert is_ephemeral_sqlite_warning() is False
+
+
+def test_cors_headers_preserved_on_500_error(monkeypatch):
+    from app.routers import profile as profile_router
+
+    def _boom():
+        raise RuntimeError("Simulated unhandled crash")
+
+    monkeypatch.setattr(profile_router, "get_connection", _boom)
+
+    with TestClient(app, raise_server_exceptions=False) as err_client:
+        allowed = err_client.get("/api/profile", headers={"Origin": "https://mykcaly-lfqh.vercel.app"})
+        assert allowed.status_code == 500
+        assert allowed.headers.get("access-control-allow-origin") == "https://mykcaly-lfqh.vercel.app"
+        assert allowed.headers.get("access-control-allow-credentials") == "true"
+
+        blocked = err_client.get("/api/profile", headers={"Origin": "https://untrusted.example.com"})
+        assert blocked.status_code == 500
+        assert blocked.headers.get("access-control-allow-origin") is None

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -70,10 +71,24 @@ app = FastAPI(
 )
 
 cors_origin_regex = os.environ.get("CORS_ORIGIN_REGEX", "").strip() or None
+_allowed_origins = _get_allowed_origins()
+_compiled_origin_regex = re.compile(cors_origin_regex) if cors_origin_regex else None
+
+
+def _is_origin_allowed(origin: str) -> bool:
+    cleaned = origin.strip().rstrip("/")
+    if not cleaned:
+        return False
+    if cleaned in _allowed_origins:
+        return True
+    if _compiled_origin_regex and _compiled_origin_regex.fullmatch(cleaned):
+        return True
+    return False
+
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=_get_allowed_origins(),
+    allow_origins=_allowed_origins,
     allow_origin_regex=cors_origin_regex,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
@@ -84,9 +99,18 @@ app.add_middleware(
 @app.exception_handler(Exception)
 async def unhandled_exception_handler(request: Request, exc: Exception):
     logger.exception("Unhandled error on %s %s", request.method, request.url.path)
+    headers: dict[str, str] = {}
+    origin = request.headers.get("origin", "")
+    # Starlette's ServerErrorMiddleware sits outside CORSMiddleware, so attach
+    # exact allowlisted CORS headers here to prevent browsers masking 500s as CORS errors.
+    if origin and _is_origin_allowed(origin):
+        headers["Access-Control-Allow-Origin"] = origin.rstrip("/")
+        headers["Access-Control-Allow-Credentials"] = "true"
+        headers["Vary"] = "Origin"
     return JSONResponse(
         status_code=500,
         content={"detail": "Internal server error. Please try again later."},
+        headers=headers,
     )
 
 
