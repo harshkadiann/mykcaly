@@ -12,11 +12,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from .database import get_db_backend_name, init_db
+from .database import get_db_backend_name, init_db, is_ephemeral_sqlite_warning
 from .routers import calculator, foods, profile, settings, weights
 
 logging.basicConfig(level=os.environ.get("LOG_LEVEL", "INFO"))
 logger = logging.getLogger("caloriq.api")
+
+PRODUCTION_DEFAULT_ORIGINS = [
+    "https://mykcaly-lfqh.vercel.app",
+]
 
 DEFAULT_LOCAL_ORIGINS = [
     "http://localhost:5173",
@@ -27,18 +31,23 @@ DEFAULT_LOCAL_ORIGINS = [
 
 
 def _get_allowed_origins() -> list[str]:
-    """Build strict CORS origin allowlist from CORS_ALLOWED_ORIGINS env var + local dev."""
+    """Build strict CORS origin allowlist from CORS_ALLOWED_ORIGINS env var + known frontend/local origins."""
     raw = os.environ.get("CORS_ALLOWED_ORIGINS", "").strip()
     origins: list[str] = []
     if raw:
         for item in raw.split(","):
             cleaned = item.strip().rstrip("/")
-            # Disallow wildcard '*' in production allowlist
+            # Never allow wildcard '*' with credentials
             if cleaned and cleaned != "*":
                 origins.append(cleaned)
-    for local_origin in DEFAULT_LOCAL_ORIGINS:
-        if local_origin not in origins:
-            origins.append(local_origin)
+    for prod_origin in PRODUCTION_DEFAULT_ORIGINS:
+        if prod_origin not in origins:
+            origins.append(prod_origin)
+    # Include local dev origins separately only when not explicitly restricted to prod-only
+    if os.environ.get("ENV", "development").lower() != "production" or not raw:
+        for local_origin in DEFAULT_LOCAL_ORIGINS:
+            if local_origin not in origins:
+                origins.append(local_origin)
     return origins
 
 
@@ -95,6 +104,7 @@ def api_health():
         "status": "healthy",
         "service": "CALORIQ API",
         "database": get_db_backend_name(),
+        "ephemeral_warning": is_ephemeral_sqlite_warning(),
         "version": "1.0.0",
     }
 

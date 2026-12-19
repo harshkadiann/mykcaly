@@ -41,6 +41,10 @@ class ProfileInput(BaseModel):
         return cleaned or "Athlete"
 
 
+class GoalUpdate(BaseModel):
+    selected_goal: GoalType
+
+
 class SettingsUpdate(BaseModel):
     unit_system: Optional[UnitSystem] = None
     deficit_pct: Optional[float] = Field(default=None, ge=5.0, le=35.0)

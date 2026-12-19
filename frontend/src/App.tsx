@@ -1,7 +1,7 @@
 import React from 'react';
 import { AlertTriangle, Flame, RefreshCw } from 'lucide-react';
 import { AppProvider, useApp } from './context/AppContext';
-import { API_BASE_URL, API_CONFIGURED_LABEL } from './lib/api';
+import { API_CONFIGURED_LABEL, errorKindLabel } from './lib/api';
 import { Layout } from './components/Layout';
 import { Button } from './components/ui';
 import { WelcomePage } from './pages/WelcomePage';
@@ -14,48 +14,78 @@ import { FoodTrackerPage } from './pages/FoodTrackerPage';
 import { SettingsPage } from './pages/SettingsPage';
 
 const AppContent: React.FC = () => {
-  const { route, loading, error, connectionStatus, profileExists, navigate, refreshAll } = useApp();
+  const {
+    route,
+    loading,
+    loadingStatus,
+    error,
+    errorDetail,
+    connectionStatus,
+    profileExists,
+    navigate,
+    refreshAll,
+  } = useApp();
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#F5F9FF] text-[#64748B] gap-4">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#F5F9FF] text-[#64748B] gap-4 px-6 text-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] shadow-card animate-pulse">
           <Flame className="h-6 w-6 text-[#2563EB]" />
         </div>
-        <p className="text-sm font-semibold tracking-wide text-[#0B1F44]">
-          Connecting to CALORIQ API...
-        </p>
+        <div className="space-y-1">
+          <p className="text-sm font-semibold tracking-wide text-[#0B1F44]">{loadingStatus}</p>
+          <p className="text-xs text-[#64748B]">
+            First connection after sleep on free-tier hosting can take up to 30 seconds.
+          </p>
+        </div>
       </div>
     );
   }
 
   if (error) {
-    const missingProdEnv = !API_BASE_URL && !import.meta.env.DEV;
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#F5F9FF] p-6">
         <div className="max-w-lg w-full rounded-2xl border border-[#E2E8F0] bg-white shadow-card p-6 text-center space-y-4">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] text-[#F59E0B]">
             <AlertTriangle className="h-6 w-6" />
           </div>
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#FCD34D] bg-[#FFFBEB] px-3 py-0.5 text-[11px] font-semibold text-[#B45309]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
-            API Status: {connectionStatus === 'loading' ? 'Checking...' : 'Disconnected'}
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FCD34D] bg-[#FFFBEB] px-3 py-0.5 text-[11px] font-semibold text-[#B45309]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
+              API Status: {connectionStatus === 'loading' ? 'Checking...' : 'Disconnected'}
+            </span>
+            {errorDetail && (
+              <span className="inline-flex items-center rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-3 py-0.5 text-[11px] font-semibold text-[#2563EB]">
+                {errorKindLabel(errorDetail.kind)}
+                {errorDetail.status > 0 ? ` (${errorDetail.status})` : ''}
+              </span>
+            )}
           </div>
           <h2 className="text-lg font-bold text-[#0B1F44]">Unable to Reach Backend API</h2>
           <p className="text-sm text-[#64748B] leading-relaxed">{error}</p>
-          <div className="rounded-xl border border-[#DBEAFE] bg-[#F5F9FF] p-3.5 text-left text-xs text-[#172B4D] space-y-1.5">
-            <p className="font-semibold text-[#0B1F44]">Configured Backend Endpoint</p>
-            <code className="block break-all rounded bg-white border border-[#E2E8F0] px-2.5 py-1.5 text-[#2563EB]">
-              {API_CONFIGURED_LABEL}
-            </code>
-            {missingProdEnv && (
-              <p className="text-[11px] text-[#64748B] leading-relaxed pt-1">
-                No <code className="text-[#2563EB]">VITE_API_BASE_URL</code> environment variable
-                was provided at build time. Configure it on your frontend host to point to your
-                deployed FastAPI backend (e.g. Render) and redeploy.
+
+          <div className="rounded-xl border border-[#DBEAFE] bg-[#F5F9FF] p-4 text-left text-xs text-[#172B4D] space-y-2.5">
+            <div>
+              <p className="font-semibold text-[#0B1F44]">Configured Backend Base URL</p>
+              <code className="mt-1 block break-all rounded bg-white border border-[#E2E8F0] px-2.5 py-1.5 text-[#2563EB]">
+                {API_CONFIGURED_LABEL}
+              </code>
+            </div>
+            {errorDetail?.url && (
+              <div>
+                <p className="font-semibold text-[#0B1F44]">Request Tested</p>
+                <code className="mt-1 block break-all rounded bg-white border border-[#E2E8F0] px-2.5 py-1.5 text-[#64748B]">
+                  {errorDetail.url}
+                </code>
+              </div>
+            )}
+            {errorDetail?.hint && (
+              <p className="text-[11px] text-[#64748B] leading-relaxed pt-0.5">
+                <strong className="text-[#0B1F44]">Suggested Fix:</strong> {errorDetail.hint}
               </p>
             )}
           </div>
+
           <Button onClick={() => void refreshAll()} className="w-full">
             <RefreshCw className="h-4 w-4" />
             Retry Connection

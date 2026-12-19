@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { api } from '../lib/api';
+import { ApiError, api, type ApiErrorKind } from '../lib/api';
 import { todayISO } from '../lib/format';
 import type {
   ActivityMeta,
@@ -15,6 +15,14 @@ import type {
 
 export type ConnectionStatus = 'loading' | 'connected' | 'disconnected';
 
+export interface ConnectionErrorDetail {
+  kind: ApiErrorKind;
+  message: string;
+  status: number;
+  url: string;
+  hint: string;
+}
+
 export interface ToastMessage {
   id: number;
   message: string;
@@ -25,7 +33,9 @@ interface AppContextValue {
   route: PageRoute;
   navigate: (next: PageRoute) => void;
   loading: boolean;
+  loadingStatus: string;
   error: string | null;
+  errorDetail: ConnectionErrorDetail | null;
   connectionStatus: ConnectionStatus;
   profileExists: boolean;
   profile: UserProfile | null;
@@ -81,7 +91,9 @@ const AppContext = createContext<AppContextValue | undefined>(undefined);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [route, setRoute] = useState<PageRoute>(() => readHashRoute() || 'welcome');
   const [loading, setLoading] = useState(true);
+  const [loadingStatus, setLoadingStatus] = useState('Connecting to CALORIQ API...');
   const [error, setError] = useState<string | null>(null);
+  const [errorDetail, setErrorDetail] = useState<ConnectionErrorDetail | null>(null);
   const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>('loading');
   const [profileExists, setProfileExists] = useState(false);
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -122,7 +134,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const checkConnection = useCallback(async (): Promise<boolean> => {
     setConnectionStatus('loading');
     try {
-      const health = await api.checkHealth();
+      const health = await api.checkHealth(15000);
       const ok = health.status === 'healthy';
       setConnectionStatus(ok ? 'connected' : 'disconnected');
       return ok;
@@ -143,15 +155,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const refreshAll = useCallback(async () => {
+    setLoading(true);
     setError(null);
+    setErrorDetail(null);
     setConnectionStatus('loading');
+    setLoadingStatus('Connecting to CALORIQ API...');
+
     try {
-      // Verify backend health endpoint first
-      const health = await api.checkHealth();
+      const health = await api.checkHealthWithRetry((msg) => setLoadingStatus(msg));
       if (health.status !== 'healthy') {
-        throw new Error('Backend health check did not report healthy status.');
+        throw new ApiError(
+          `Health endpoint responded with unexpected status: "${health.status}".`,
+          200,
+          'invalid_json',
+          '/health',
+          'Confirm the deployed backend is the CALORIQ FastAPI service.'
+        );
       }
       setConnectionStatus('connected');
+      setLoadingStatus('Loading your metabolic profile...');
 
       const [profileRes, metaRes, weightRes, foodRes] = await Promise.all([
         api.getProfile(),
@@ -177,7 +199,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
     } catch (err) {
       setConnectionStatus('disconnected');
-      setError(err instanceof Error ? err.message : 'Unable to connect to CALORIQ API server.');
+      if (err instanceof ApiError) {
+        setError(err.message);
+        setErrorDetail({
+          kind: err.kind,
+          message: err.message,
+          status: err.status,
+          url: err.url,
+          hint: err.hint,
+        });
+      } else {
+        const message = err instanceof Error ? err.message : 'Unable to connect to CALORIQ API server.';
+        setError(message);
+        setErrorDetail({
+          kind: 'network',
+          message,
+          status: 0,
+          url: '/health',
+          hint: 'Verify the backend server is reachable and try again.',
+        });
+      }
     } finally {
       setLoading(false);
     }
@@ -227,7 +268,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         route,
         navigate,
         loading,
+        loadingStatus,
         error,
+        errorDetail,
         connectionStatus,
         profileExists,
         profile,

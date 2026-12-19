@@ -166,8 +166,7 @@ export const WelcomePage: React.FC = () => {
         </div>
 
         <p className="mt-12 text-center text-xs text-[#64748B]">
-          CALORIQ provides educational metabolic estimates, not medical advice. Data is persisted
-          locally in your SQLite database.
+          CALORIQ provides educational metabolic estimates, not medical advice.
         </p>
       </main>
     </div>

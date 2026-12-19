@@ -8,7 +8,7 @@ from fastapi import APIRouter, HTTPException
 
 from ..calculations import calculate_full_summary
 from ..database import get_connection
-from ..schemas import ProfileInput
+from ..schemas import GoalUpdate, ProfileInput
 
 router = APIRouter(prefix="/api/profile", tags=["profile"])
 
@@ -161,10 +161,8 @@ def upsert_profile(payload: ProfileInput):
 
 
 @router.patch("/goal")
-def update_selected_goal(body: dict):
-    goal = body.get("selected_goal")
-    if goal not in ("fat_loss", "maintenance", "muscle_gain"):
-        raise HTTPException(status_code=400, detail="Invalid goal. Choose fat_loss, maintenance, or muscle_gain.")
+def update_selected_goal(body: GoalUpdate):
+    goal = body.selected_goal
     with get_connection() as conn:
         profile = fetch_profile_row(conn)
         if not profile:
