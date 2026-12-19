@@ -1,0 +1,1 @@
+"""CALORIQ backend application package."""

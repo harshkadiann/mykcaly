@@ -56,6 +56,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     profile,
     summary,
     settings,
+    connectionStatus,
+    checkConnection,
     updateSettings,
     toasts,
     dismissToast,
@@ -211,10 +213,35 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <Menu className="h-5 w-5" />
             </button>
             <div className="hidden sm:flex items-center gap-2 text-xs text-[#64748B]">
-              <span className="h-2 w-2 rounded-full bg-[#16A34A]" />
-              <span className="font-semibold text-[#172B4D]">Mifflin-St Jeor Engine</span>
+              <button
+                type="button"
+                onClick={() => void checkConnection()}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer ${
+                  connectionStatus === 'connected'
+                    ? 'border-[#BBF7D0] bg-[#F0FDF4] text-[#16A34A]'
+                    : connectionStatus === 'loading'
+                      ? 'border-[#DBEAFE] bg-[#EFF6FF] text-[#2563EB]'
+                      : 'border-[#FCD34D] bg-[#FFFBEB] text-[#B45309]'
+                }`}
+                title="Click to re-check backend /health status"
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    connectionStatus === 'connected'
+                      ? 'bg-[#16A34A]'
+                      : connectionStatus === 'loading'
+                        ? 'bg-[#2563EB] animate-pulse'
+                        : 'bg-[#F59E0B]'
+                  }`}
+                />
+                {connectionStatus === 'connected'
+                  ? 'Connected'
+                  : connectionStatus === 'loading'
+                    ? 'Checking...'
+                    : 'Disconnected'}
+              </button>
               <span className="text-[#CBD5E1]">·</span>
-              <span>Live metabolic analytics</span>
+              <span className="font-semibold text-[#172B4D]">Mifflin-St Jeor Engine</span>
             </div>
           </div>
 

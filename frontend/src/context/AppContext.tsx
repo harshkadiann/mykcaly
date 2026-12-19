@@ -13,6 +13,8 @@ import type {
   WeightsResponse,
 } from '../types';
 
+export type ConnectionStatus = 'loading' | 'connected' | 'disconnected';
+
 export interface ToastMessage {
   id: number;
   message: string;
@@ -24,6 +26,7 @@ interface AppContextValue {
   navigate: (next: PageRoute) => void;
   loading: boolean;
   error: string | null;
+  connectionStatus: ConnectionStatus;
   profileExists: boolean;
   profile: UserProfile | null;
   settings: UserSettings;
@@ -32,6 +35,7 @@ interface AppContextValue {
   todayFoods: FoodsResponse | null;
   activityMeta: ActivityMeta[];
   refreshAll: () => Promise<void>;
+  checkConnection: () => Promise<boolean>;
   refreshWeights: () => Promise<void>;
   refreshTodayFoods: () => Promise<void>;
   saveProfile: (payload: ProfilePayload) => Promise<void>;
@@ -78,6 +82,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [route, setRoute] = useState<PageRoute>(() => readHashRoute() || 'welcome');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>('loading');
   const [profileExists, setProfileExists] = useState(false);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [settings, setSettings] = useState<UserSettings>(DEFAULT_SETTINGS);
@@ -114,6 +119,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
+  const checkConnection = useCallback(async (): Promise<boolean> => {
+    setConnectionStatus('loading');
+    try {
+      const health = await api.checkHealth();
+      const ok = health.status === 'healthy';
+      setConnectionStatus(ok ? 'connected' : 'disconnected');
+      return ok;
+    } catch {
+      setConnectionStatus('disconnected');
+      return false;
+    }
+  }, []);
+
   const refreshWeights = useCallback(async () => {
     const data = await api.getWeights();
     setWeights(data);
@@ -126,7 +144,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const refreshAll = useCallback(async () => {
     setError(null);
+    setConnectionStatus('loading');
     try {
+      // Verify backend health endpoint first
+      const health = await api.checkHealth();
+      if (health.status !== 'healthy') {
+        throw new Error('Backend health check did not report healthy status.');
+      }
+      setConnectionStatus('connected');
+
       const [profileRes, metaRes, weightRes, foodRes] = await Promise.all([
         api.getProfile(),
         api.getMetadata(),
@@ -141,7 +167,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setWeights(weightRes);
       setTodayFoods(foodRes);
 
-      // If no hash route was specified and profile exists, open dashboard gracefully
       if (!readHashRoute()) {
         setRoute(profileRes.exists ? 'dashboard' : 'welcome');
       } else if (!profileRes.exists) {
@@ -151,6 +176,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         }
       }
     } catch (err) {
+      setConnectionStatus('disconnected');
       setError(err instanceof Error ? err.message : 'Unable to connect to CALORIQ API server.');
     } finally {
       setLoading(false);
@@ -202,6 +228,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         navigate,
         loading,
         error,
+        connectionStatus,
         profileExists,
         profile,
         settings,
@@ -210,6 +237,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         todayFoods,
         activityMeta,
         refreshAll,
+        checkConnection,
         refreshWeights,
         refreshTodayFoods,
         saveProfile,

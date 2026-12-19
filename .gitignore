@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/.venv/
+.venv/
+
+# Build outputs
+frontend/dist/
+dist/
+*.tsbuildinfo
+
+# Python cache & tests
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local databases (never commit live user data)
+*.db
+*.db-wal
+*.db-shm
+backend/caloriq.db
+
+# Environment variables (keep .env.example committed)
+.env
+.env.local
+.env.production
+frontend/.env.local
+frontend/.env.production
+backend/.env
+
+# OS / Editor
+.DS_Store
+*.log

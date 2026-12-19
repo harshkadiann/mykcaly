@@ -178,15 +178,13 @@ export const SettingsPage: React.FC = () => {
         <Card className="p-6 space-y-4">
           <div className="flex items-center gap-2 text-sm font-bold text-[#0B1F44]">
             <Database className="h-4 w-4 text-[#2563EB]" />
-            Local SQLite Data Management
+            Database & Backup Management
           </div>
           <p className="text-xs text-[#64748B] leading-relaxed">
-            Your profile, weight history, and food logs are stored persistently on your local
-            machine in{' '}
-            <code className="rounded bg-[#EFF6FF] px-1.5 py-0.5 text-[#2563EB]">
-              backend/caloriq.db
-            </code>
-            .
+            Your profile, weight history, and food logs are stored persistently via the CALORIQ API
+            (PostgreSQL in production via{' '}
+            <code className="rounded bg-[#EFF6FF] px-1.5 py-0.5 text-[#2563EB]">DATABASE_URL</code>{' '}
+            or local SQLite in development).
           </p>
           <div className="flex flex-wrap gap-2.5 pt-1">
             <Button variant="secondary" size="sm" onClick={handleExport}>
