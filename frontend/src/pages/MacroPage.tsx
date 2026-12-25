@@ -8,7 +8,7 @@ import { MacroDonutChart } from '../components/charts/MacroDonutChart';
 import { Badge, Button, Card, ProgressBar, SectionHeader } from '../components/ui';
 
 export const MacroPage: React.FC = () => {
-  const { profile, settings, summary, updateSettings, toast } = useApp();
+  const { profile, settings, summary, updateSettings, navigate, toast } = useApp();
 
   const [mode, setMode] = useState<MacroMode>(settings.macro_mode);
   const [proteinPerKg, setProteinPerKg] = useState<number>(
@@ -126,7 +126,22 @@ export const MacroPage: React.FC = () => {
         title="Macronutrient Calculator"
         subtitle={`Personalized daily Protein, Carbs, and Fat for your ${goalLabel(profile.selected_goal)} target (${formatNumber(macros.target_calories)} kcal/day).`}
         action={
-          <>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex rounded-[10px] border border-[#E8EDF5] bg-white p-1">
+              <button
+                type="button"
+                onClick={() => navigate('calculator')}
+                className="rounded-[7px] px-3 py-1 text-xs font-medium text-[#64748B] hover:text-[#102A56] cursor-pointer"
+              >
+                Calories
+              </button>
+              <button
+                type="button"
+                className="rounded-[7px] bg-[#EFF6FF] px-3 py-1 text-xs font-medium text-[#2563EB] cursor-pointer"
+              >
+                Macros
+              </button>
+            </div>
             <Button variant="secondary" size="sm" onClick={resetGoalDefaults}>
               <RotateCcw className="h-3.5 w-3.5" />
               Goal Defaults
@@ -135,7 +150,7 @@ export const MacroPage: React.FC = () => {
               <Save className="h-3.5 w-3.5" />
               {saving ? 'Saving...' : 'Save Macro Plan'}
             </Button>
-          </>
+          </div>
         }
       />
 
@@ -144,17 +159,17 @@ export const MacroPage: React.FC = () => {
         <Card className="p-6 lg:col-span-7 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold text-[#0B1F44]">Calculation Method</h2>
+              <h2 className="text-base font-bold text-[#102A56]">Calculation Method</h2>
               <p className="text-xs text-[#64748B]">Choose how calories are allocated across macros</p>
             </div>
-            <div className="inline-flex rounded-xl border border-[#E2E8F0] bg-[#F5F9FF] p-1">
+            <div className="inline-flex rounded-xl border border-[#E8EDF5] bg-[#F8FAFC] p-1">
               <button
                 type="button"
                 onClick={() => setMode('weight_based')}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   mode === 'weight_based'
                     ? 'bg-[#2563EB] text-white'
-                    : 'text-[#64748B] hover:text-[#0B1F44]'
+                    : 'text-[#64748B] hover:text-[#102A56]'
                 }`}
               >
                 Weight-Based Protein
@@ -165,7 +180,7 @@ export const MacroPage: React.FC = () => {
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   mode === 'percentage'
                     ? 'bg-[#2563EB] text-white'
-                    : 'text-[#64748B] hover:text-[#0B1F44]'
+                    : 'text-[#64748B] hover:text-[#102A56]'
                 }`}
               >
                 % Ratio Split
@@ -177,7 +192,7 @@ export const MacroPage: React.FC = () => {
             <div className="space-y-6 pt-2">
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-semibold text-[#172B4D] flex items-center gap-2">
+                  <label className="text-sm font-semibold text-[#172033] flex items-center gap-2">
                     <Beef className="h-4 w-4 text-[#2563EB]" />
                     Protein Intake (per kg body weight)
                   </label>
@@ -201,9 +216,9 @@ export const MacroPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="space-y-2.5 pt-4 border-t border-[#E2E8F0]">
+              <div className="space-y-2.5 pt-4 border-t border-[#E8EDF5]">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-semibold text-[#172B4D] flex items-center gap-2">
+                  <label className="text-sm font-semibold text-[#172033] flex items-center gap-2">
                     <Droplets className="h-4 w-4 text-[#2563EB]" />
                     Dietary Fat (% of total calories)
                   </label>
@@ -228,11 +243,11 @@ export const MacroPage: React.FC = () => {
               </div>
 
               <div className="rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] px-4 py-3 flex items-center justify-between">
-                <div className="flex items-center gap-2.5 text-sm font-medium text-[#172B4D]">
+                <div className="flex items-center gap-2.5 text-sm font-medium text-[#172033]">
                   <Wheat className="h-4 w-4 text-[#2563EB]" />
                   <span>Carbohydrates (Remaining budget)</span>
                 </div>
-                <span className="font-bold text-[#0B1F44] tabular-nums">{macros.carbs_g}g / day</span>
+                <span className="font-bold text-[#102A56] tabular-nums">{macros.carbs_g}g / day</span>
               </div>
             </div>
           ) : (
@@ -257,12 +272,12 @@ export const MacroPage: React.FC = () => {
 
               {[
                 { label: 'Protein', key: 'p' as const, val: pRatio, grams: macros.protein_g, color: 'text-[#2563EB]' },
-                { label: 'Carbohydrates', key: 'c' as const, val: cRatio, grams: macros.carbs_g, color: 'text-[#0B1F44]' },
+                { label: 'Carbohydrates', key: 'c' as const, val: cRatio, grams: macros.carbs_g, color: 'text-[#102A56]' },
                 { label: 'Fat', key: 'f' as const, val: fRatio, grams: macros.fat_g, color: 'text-[#3B82F6]' },
               ].map((item) => (
                 <div key={item.key} className="space-y-2">
                   <div className="flex justify-between text-sm">
-                    <span className="font-semibold text-[#172B4D]">{item.label}</span>
+                    <span className="font-semibold text-[#172033]">{item.label}</span>
                     <span className={`font-bold tabular-nums ${item.color}`}>
                       {item.val}% · {item.grams}g
                     </span>
@@ -279,7 +294,7 @@ export const MacroPage: React.FC = () => {
                 </div>
               ))}
 
-              <div className="flex items-center justify-between text-xs text-[#64748B] pt-2 border-t border-[#E2E8F0]">
+              <div className="flex items-center justify-between text-xs text-[#64748B] pt-2 border-t border-[#E8EDF5]">
                 <span>Ratio Total</span>
                 <Badge tone="emerald">
                   <CheckCircle2 className="h-3 w-3" />
@@ -290,14 +305,14 @@ export const MacroPage: React.FC = () => {
           )}
 
           {/* Exact Calorie Verification Box */}
-          <div className="rounded-xl border border-[#E2E8F0] bg-[#F5F9FF] p-4 space-y-2 text-xs">
-            <div className="flex items-center justify-between font-semibold text-[#0B1F44]">
+          <div className="rounded-xl border border-[#E8EDF5] bg-[#F8FAFC] p-4 space-y-2 text-xs">
+            <div className="flex items-center justify-between font-semibold text-[#102A56]">
               <span>Macro Calorie Sum Check</span>
               <Badge tone="blue">Exact Match Verified</Badge>
             </div>
             <p className="font-mono text-[#64748B]">
               ({macros.protein_g}g × 4) + ({macros.carbs_g}g × 4) + ({macros.fat_g}g × 9) ={' '}
-              <span className="text-[#0B1F44] font-bold">{formatNumber(macros.macro_calories_sum)} kcal</span>
+              <span className="text-[#102A56] font-bold">{formatNumber(macros.macro_calories_sum)} kcal</span>
             </p>
             {macros.rounding_residual_kcal !== 0 && (
               <p className="text-[11px] text-[#64748B] flex items-center gap-1.5">
@@ -313,7 +328,7 @@ export const MacroPage: React.FC = () => {
         {/* Chart & Output Cards */}
         <div className="lg:col-span-5 space-y-5">
           <Card className="p-6">
-            <h2 className="text-base font-bold text-[#0B1F44]">Daily Macro Split</h2>
+            <h2 className="text-base font-bold text-[#102A56]">Daily Macro Split</h2>
             <p className="text-xs text-[#64748B] mt-0.5">
               Calories by macronutrient for {goalLabel(profile.selected_goal)}
             </p>
@@ -338,8 +353,8 @@ export const MacroPage: React.FC = () => {
                   kcal: macros.carbs_calories,
                   pct: macros.carbs_pct,
                   perKg: macros.carbs_g_per_kg,
-                  bar: 'bg-[#0B1F44]',
-                  dot: 'bg-[#0B1F44]',
+                  bar: 'bg-[#102A56]',
+                  dot: 'bg-[#102A56]',
                 },
                 {
                   name: 'Dietary Fat',
@@ -353,12 +368,12 @@ export const MacroPage: React.FC = () => {
               ].map((row) => (
                 <div key={row.name} className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="flex items-center gap-2 font-semibold text-[#172B4D]">
+                    <span className="flex items-center gap-2 font-semibold text-[#172033]">
                       <span className={`h-2.5 w-2.5 rounded-full ${row.dot}`} />
                       {row.name}
                     </span>
                     <span className="tabular-nums text-[#64748B]">
-                      <strong className="text-[#0B1F44]">{row.grams}g</strong> · {formatNumber(row.kcal)} kcal ({row.pct}%) · {row.perKg} g/kg
+                      <strong className="text-[#102A56]">{row.grams}g</strong> · {formatNumber(row.kcal)} kcal ({row.pct}%) · {row.perKg} g/kg
                     </span>
                   </div>
                   <ProgressBar value={row.pct} max={100} colorClass={row.bar} />
@@ -372,7 +387,7 @@ export const MacroPage: React.FC = () => {
               <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
                 Daily Fiber Guideline
               </p>
-              <p className="mt-1 text-xl font-bold text-[#0B1F44] tabular-nums">
+              <p className="mt-1 text-xl font-bold text-[#102A56] tabular-nums">
                 ~{macros.fiber_recommendation_g}g{' '}
                 <span className="text-xs font-medium text-[#64748B]">/ day</span>
               </p>
@@ -386,7 +401,7 @@ export const MacroPage: React.FC = () => {
 
       {/* Per-Meal Split Guide */}
       <Card className="p-6">
-        <h2 className="text-base font-bold text-[#0B1F44]">Suggested 4-Meal Even Distribution</h2>
+        <h2 className="text-base font-bold text-[#102A56]">Suggested 4-Meal Even Distribution</h2>
         <p className="text-xs text-[#64748B] mt-0.5">
           Optional reference guide — total daily intake matters far more than exact meal timing.
         </p>
@@ -397,17 +412,17 @@ export const MacroPage: React.FC = () => {
             { meal: 'Dinner', share: 0.30 },
             { meal: 'Snack / Post-Workout', share: 0.15 },
           ].map((m) => (
-            <div key={m.meal} className="rounded-xl border border-[#DBEAFE] bg-[#F5F9FF] p-4">
+            <div key={m.meal} className="rounded-xl border border-[#DBEAFE] bg-[#F8FAFC] p-4">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-[#0B1F44]">{m.meal}</span>
+                <span className="text-sm font-semibold text-[#102A56]">{m.meal}</span>
                 <span className="text-[11px] font-medium text-[#2563EB]">{Math.round(m.share * 100)}%</span>
               </div>
-              <p className="mt-1.5 text-lg font-bold text-[#0B1F44] tabular-nums">
+              <p className="mt-1.5 text-lg font-bold text-[#102A56] tabular-nums">
                 {formatNumber(macros.target_calories * m.share)} kcal
               </p>
               <div className="mt-2 flex items-center gap-3 text-[11px] font-semibold tabular-nums">
                 <span className="text-[#2563EB]">P {Math.round(macros.protein_g * m.share)}g</span>
-                <span className="text-[#0B1F44]">C {Math.round(macros.carbs_g * m.share)}g</span>
+                <span className="text-[#102A56]">C {Math.round(macros.carbs_g * m.share)}g</span>
                 <span className="text-[#64748B]">F {Math.round(macros.fat_g * m.share)}g</span>
               </div>
             </div>

@@ -16,8 +16,10 @@ export type PageRoute =
   | 'dashboard'
   | 'calculator'
   | 'macros'
+  | 'activity'
   | 'weights'
   | 'foods'
+  | 'analytics'
   | 'settings';
 
 export interface UserProfile {
@@ -252,4 +254,27 @@ export interface ProfilePayload {
   weekly_exercise_calories: number;
   activity_level: ActivityLevel;
   selected_goal: GoalType;
+}
+
+export interface ExportPayload {
+  app: string;
+  profile: UserProfile | null;
+  settings: UserSettings;
+  weight_logs: Omit<WeightLogEntry, 'moving_avg_kg'>[];
+  food_logs: FoodLogEntry[];
+}
+
+export interface DailyCheckIn {
+  water_ml: number;
+  steps: number | null;
+  workout_minutes: number | null;
+  sleep_hours: number | null;
+  updated_at: string;
+}
+
+export interface CheckInGoals {
+  water_ml: number;
+  steps: number;
+  workout_minutes: number;
+  sleep_hours: number;
 }

@@ -202,7 +202,7 @@ export const OnboardingPage: React.FC = () => {
         title={profileExists ? 'Edit Profile & Inputs' : 'Profile Setup'}
         subtitle="Configure your baseline metrics for Mifflin-St Jeor BMR and non-exercise TDEE modeling."
         action={
-          <div className="inline-flex rounded-xl border border-[#E2E8F0] bg-white p-1 shadow-xs">
+          <div className="inline-flex rounded-xl border border-[#E8EDF5] bg-white p-1 shadow-xs">
             {(['metric', 'imperial'] as UnitSystem[]).map((u) => (
               <button
                 key={u}
@@ -211,7 +211,7 @@ export const OnboardingPage: React.FC = () => {
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   unit === u
                     ? 'bg-[#2563EB] text-white'
-                    : 'text-[#64748B] hover:text-[#0B1F44]'
+                    : 'text-[#64748B] hover:text-[#102A56]'
                 }`}
               >
                 {u === 'metric' ? 'Metric (kg, cm)' : 'Imperial (lb, ft)'}
@@ -225,7 +225,7 @@ export const OnboardingPage: React.FC = () => {
         {/* Left: Form */}
         <div className="space-y-5 lg:col-span-7">
           <Card className="p-6 space-y-5">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#0B1F44]">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#102A56]">
               <User className="h-4 w-4 text-[#2563EB]" />
               Personal & Body Metrics
             </div>
@@ -251,7 +251,7 @@ export const OnboardingPage: React.FC = () => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-[#172B4D]">
+              <label className="block text-xs font-semibold text-[#172033]">
                 Biological Sex <span className="font-normal text-[#64748B]">(required for Mifflin-St Jeor)</span>
               </label>
               <div className="grid grid-cols-2 gap-3">
@@ -263,7 +263,7 @@ export const OnboardingPage: React.FC = () => {
                     className={`rounded-xl border px-4 py-3 text-sm font-semibold capitalize transition-all cursor-pointer ${
                       sex === option
                         ? 'border-[#2563EB] bg-[#EFF6FF] text-[#2563EB] shadow-xs'
-                        : 'border-[#E2E8F0] bg-white text-[#64748B] hover:border-[#BFDBFE] hover:text-[#0B1F44]'
+                        : 'border-[#E8EDF5] bg-white text-[#64748B] hover:border-[#BFDBFE] hover:text-[#102A56]'
                     }`}
                   >
                     {option}
@@ -333,7 +333,7 @@ export const OnboardingPage: React.FC = () => {
 
           <Card className="p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#0B1F44]">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#102A56]">
                 <Activity className="h-4 w-4 text-[#2563EB]" />
                 Activity & Weekly Exercise
               </div>
@@ -360,18 +360,18 @@ export const OnboardingPage: React.FC = () => {
                     className={`flex w-full items-start justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all cursor-pointer ${
                       active
                         ? 'border-[#2563EB] bg-[#EFF6FF]'
-                        : 'border-[#E2E8F0] bg-white hover:border-[#BFDBFE] hover:bg-[#F5F9FF]'
+                        : 'border-[#E8EDF5] bg-white hover:border-[#BFDBFE] hover:bg-[#F8FAFC]'
                     }`}
                   >
                     <div>
-                      <p className={`text-sm font-semibold ${active ? 'text-[#0B1F44]' : 'text-[#172B4D]'}`}>
+                      <p className={`text-sm font-semibold ${active ? 'text-[#102A56]' : 'text-[#172033]'}`}>
                         {lvl.label}
                       </p>
                       <p className="mt-0.5 text-xs text-[#64748B]">{lvl.description}</p>
                     </div>
                     <span
                       className={`shrink-0 rounded-lg px-2 py-0.5 text-xs font-mono font-semibold tabular-nums ${
-                        active ? 'bg-[#2563EB] text-white' : 'bg-[#F5F9FF] text-[#64748B] border border-[#E2E8F0]'
+                        active ? 'bg-[#2563EB] text-white' : 'bg-[#F8FAFC] text-[#64748B] border border-[#E8EDF5]'
                       }`}
                     >
                       ×{lvl.multiplier}
@@ -395,7 +395,7 @@ export const OnboardingPage: React.FC = () => {
           </Card>
 
           <Card className="p-6 space-y-4">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#0B1F44]">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#102A56]">
               <Target className="h-4 w-4 text-[#2563EB]" />
               Primary Goal Focus
             </div>
@@ -413,8 +413,8 @@ export const OnboardingPage: React.FC = () => {
                   onClick={() => setSelectedGoal(g.id)}
                   className={`rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                     selectedGoal === g.id
-                      ? 'border-[#2563EB] bg-[#EFF6FF] text-[#0B1F44]'
-                      : 'border-[#E2E8F0] bg-white text-[#64748B] hover:border-[#BFDBFE] hover:bg-[#F5F9FF]'
+                      ? 'border-[#2563EB] bg-[#EFF6FF] text-[#102A56]'
+                      : 'border-[#E8EDF5] bg-white text-[#64748B] hover:border-[#BFDBFE] hover:bg-[#F8FAFC]'
                   }`}
                 >
                   <div className="text-sm font-bold">{g.title}</div>
@@ -460,7 +460,7 @@ export const OnboardingPage: React.FC = () => {
                   <div>
                     <p className="text-xs font-medium text-[#64748B]">Recommended Daily Intake</p>
                     <div className="mt-1 flex items-baseline gap-2">
-                      <span className="text-4xl font-bold text-[#0B1F44] tabular-nums">
+                      <span className="text-4xl font-bold text-[#102A56] tabular-nums">
                         {preview.recommended_calories.toLocaleString()}
                       </span>
                       <span className="text-sm font-medium text-[#64748B]">kcal/day</span>
@@ -470,7 +470,7 @@ export const OnboardingPage: React.FC = () => {
                   <div className="grid grid-cols-3 gap-2.5">
                     <div className="rounded-xl bg-white border border-[#DBEAFE] p-3">
                       <p className="text-[11px] font-medium text-[#64748B]">BMR</p>
-                      <p className="mt-1 text-base font-bold text-[#0B1F44] tabular-nums">
+                      <p className="mt-1 text-base font-bold text-[#102A56] tabular-nums">
                         {preview.bmr.toLocaleString()}
                       </p>
                     </div>
@@ -482,7 +482,7 @@ export const OnboardingPage: React.FC = () => {
                     </div>
                     <div className="rounded-xl bg-white border border-[#DBEAFE] p-3">
                       <p className="text-[11px] font-medium text-[#64748B]">BMI</p>
-                      <p className="mt-1 text-base font-bold text-[#0B1F44] tabular-nums">
+                      <p className="mt-1 text-base font-bold text-[#102A56] tabular-nums">
                         {preview.bmi.value}
                       </p>
                     </div>
@@ -491,7 +491,7 @@ export const OnboardingPage: React.FC = () => {
                   <div className="space-y-2 border-t border-[#DBEAFE] pt-4 text-xs">
                     <div className="flex justify-between text-[#64748B]">
                       <span>Base Non-Exercise (BMR × {preview.energy.activity_multiplier})</span>
-                      <span className="font-semibold text-[#172B4D] tabular-nums">
+                      <span className="font-semibold text-[#172033] tabular-nums">
                         {preview.energy.non_exercise_tdee.toLocaleString()} kcal
                       </span>
                     </div>
@@ -501,7 +501,7 @@ export const OnboardingPage: React.FC = () => {
                         +{preview.energy.avg_daily_exercise_calories.toLocaleString()} kcal
                       </span>
                     </div>
-                    <div className="flex justify-between font-bold text-[#0B1F44] pt-2 border-t border-[#DBEAFE]">
+                    <div className="flex justify-between font-bold text-[#102A56] pt-2 border-t border-[#DBEAFE]">
                       <span>Estimated Total TDEE</span>
                       <span className="tabular-nums">{preview.energy.tdee.toLocaleString()} kcal</span>
                     </div>
@@ -510,19 +510,19 @@ export const OnboardingPage: React.FC = () => {
                   <div className="grid grid-cols-3 gap-2 pt-1">
                     <div className="rounded-xl bg-white border border-[#DBEAFE] p-2.5 text-center">
                       <p className="text-[10px] font-semibold uppercase tracking-wider text-[#2563EB]">Protein</p>
-                      <p className="mt-0.5 text-sm font-bold text-[#0B1F44] tabular-nums">
+                      <p className="mt-0.5 text-sm font-bold text-[#102A56] tabular-nums">
                         {preview.macros.protein_g}g
                       </p>
                     </div>
                     <div className="rounded-xl bg-white border border-[#DBEAFE] p-2.5 text-center">
-                      <p className="text-[10px] font-semibold uppercase tracking-wider text-[#172B4D]">Carbs</p>
-                      <p className="mt-0.5 text-sm font-bold text-[#0B1F44] tabular-nums">
+                      <p className="text-[10px] font-semibold uppercase tracking-wider text-[#172033]">Carbs</p>
+                      <p className="mt-0.5 text-sm font-bold text-[#102A56] tabular-nums">
                         {preview.macros.carbs_g}g
                       </p>
                     </div>
                     <div className="rounded-xl bg-white border border-[#DBEAFE] p-2.5 text-center">
                       <p className="text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">Fat</p>
-                      <p className="mt-0.5 text-sm font-bold text-[#0B1F44] tabular-nums">
+                      <p className="mt-0.5 text-sm font-bold text-[#102A56] tabular-nums">
                         {preview.macros.fat_g}g
                       </p>
                     </div>

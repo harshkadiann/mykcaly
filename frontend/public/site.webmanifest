@@ -4,7 +4,7 @@
   "description": "Scientifically grounded personal calorie, metabolism, macronutrient, weight, and food tracking intelligence.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F5F9FF",
+  "background_color": "#F8FAFC",
   "theme_color": "#2563EB",
   "icons": [
     {

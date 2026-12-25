@@ -41,12 +41,12 @@ export const WelcomePage: React.FC = () => {
   ];
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-white text-[#172B4D]">
+    <div className="relative min-h-screen overflow-hidden bg-white text-[#172033]">
       <div className="pointer-events-none absolute inset-0 hero-grid opacity-90" />
       <div className="pointer-events-none absolute -top-36 left-1/2 -translate-x-1/2 h-[420px] w-[820px] rounded-full bg-[#DBEAFE]/60 blur-[100px]" />
 
       {/* Header */}
-      <header className="relative z-10 border-b border-[#E2E8F0]/80 bg-white/80 backdrop-blur-md">
+      <header className="relative z-10 border-b border-[#E8EDF5]/80 bg-white/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <BrandLogo onClick={() => navigate('welcome')} />
           <div className="flex items-center gap-2.5">
@@ -70,7 +70,7 @@ export const WelcomePage: React.FC = () => {
             Science-Grounded Metabolic Analytics
           </Badge>
 
-          <h1 className="text-4xl font-bold tracking-tight text-[#0B1F44] sm:text-6xl leading-[1.08]">
+          <h1 className="text-4xl font-bold tracking-tight text-[#102A56] sm:text-6xl leading-[1.08]">
             Precision Nutrition,
             <br />
             <span className="text-[#2563EB]">Built on Real Physiology.</span>
@@ -97,12 +97,12 @@ export const WelcomePage: React.FC = () => {
 
         {/* Formula Strip */}
         <div className="mt-16 grid grid-cols-1 gap-4 lg:grid-cols-3">
-          <Card className="p-5 bg-[#F5F9FF] border-[#DBEAFE]">
+          <Card className="p-5 bg-[#F8FAFC] border-[#DBEAFE]">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
               <Activity className="h-4 w-4" />
               Step 1 · Resting Burn
             </div>
-            <p className="mt-2 text-sm font-bold text-[#0B1F44]">BMR (Mifflin-St Jeor)</p>
+            <p className="mt-2 text-sm font-bold text-[#102A56]">BMR (Mifflin-St Jeor)</p>
             <p className="mt-1.5 font-mono text-[11px] text-[#64748B] leading-relaxed">
               Male: 10W + 6.25H − 5A + 5
               <br />
@@ -110,23 +110,23 @@ export const WelcomePage: React.FC = () => {
             </p>
           </Card>
 
-          <Card className="p-5 bg-[#F5F9FF] border-[#DBEAFE]">
+          <Card className="p-5 bg-[#F8FAFC] border-[#DBEAFE]">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
               <Flame className="h-4 w-4" />
               Step 2 · True Daily Burn
             </div>
-            <p className="mt-2 text-sm font-bold text-[#0B1F44]">Non-Exercise TDEE + Workouts</p>
+            <p className="mt-2 text-sm font-bold text-[#102A56]">Non-Exercise TDEE + Workouts</p>
             <p className="mt-1.5 font-mono text-[11px] text-[#64748B] leading-relaxed">
               (BMR × NEAT Multiplier) + (Weekly Exercise ÷ 7)
             </p>
           </Card>
 
-          <Card className="p-5 bg-[#F5F9FF] border-[#DBEAFE]">
+          <Card className="p-5 bg-[#F8FAFC] border-[#DBEAFE]">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#16A34A]">
               <ShieldCheck className="h-4 w-4" />
               Step 3 · Guardrailed Targets
             </div>
-            <p className="mt-2 text-sm font-bold text-[#0B1F44]">Safe Deficit & Surplus Zones</p>
+            <p className="mt-2 text-sm font-bold text-[#102A56]">Safe Deficit & Surplus Zones</p>
             <p className="mt-1.5 text-xs text-[#64748B] leading-relaxed">
               15–20% moderate deficit, exact maintenance, or 5–10% lean surplus with automatic safety
               alerts below BMR or clinical minimums.
@@ -141,7 +141,7 @@ export const WelcomePage: React.FC = () => {
               <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                 Active Profile Ready
               </p>
-              <p className="mt-1 text-lg font-bold text-[#0B1F44] tabular-nums">
+              <p className="mt-1 text-lg font-bold text-[#102A56] tabular-nums">
                 BMR {summary.bmr.toLocaleString()} kcal · TDEE {summary.energy.tdee.toLocaleString()}{' '}
                 kcal · Target {summary.recommended_calories.toLocaleString()} kcal/day
               </p>
@@ -160,7 +160,7 @@ export const WelcomePage: React.FC = () => {
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] border border-[#DBEAFE]">
                 {f.icon}
               </div>
-              <h3 className="mt-4 text-sm font-bold text-[#0B1F44]">{f.title}</h3>
+              <h3 className="mt-4 text-sm font-bold text-[#102A56]">{f.title}</h3>
               <p className="mt-1.5 text-xs text-[#64748B] leading-relaxed">{f.desc}</p>
             </Card>
           ))}

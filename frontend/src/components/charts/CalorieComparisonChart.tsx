@@ -40,18 +40,8 @@ export const CalorieComparisonChart: React.FC<{
   return (
     <div style={{ width: '100%', height }}>
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 12, right: 12, left: -10, bottom: 4 }}>
-          <defs>
-            <linearGradient id="activeBlueBar" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#2563EB" stopOpacity={1} />
-              <stop offset="100%" stopColor="#1D4ED8" stopOpacity={0.9} />
-            </linearGradient>
-            <linearGradient id="softBlueBar" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#93C5FD" stopOpacity={0.95} />
-              <stop offset="100%" stopColor="#DBEAFE" stopOpacity={0.9} />
-            </linearGradient>
-          </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+        <BarChart data={data} margin={{ top: 10, right: 10, left: -12, bottom: 2 }}>
+          <CartesianGrid strokeDasharray="3 3" stroke="#E8EDF5" vertical={false} />
           <XAxis
             dataKey="name"
             stroke="#94A3B8"
@@ -67,28 +57,28 @@ export const CalorieComparisonChart: React.FC<{
             width={52}
           />
           <Tooltip
-            cursor={{ fill: '#EFF6FF' }}
+            cursor={{ fill: '#F8FAFC' }}
             contentStyle={{
               backgroundColor: '#FFFFFF',
-              border: '1px solid #E2E8F0',
+              border: '1px solid #E8EDF5',
               borderRadius: '12px',
-              boxShadow: '0 8px 24px -6px rgba(11, 31, 68, 0.12)',
+              boxShadow: '0 8px 24px -8px rgba(16, 42, 86, 0.14)',
               fontSize: '12px',
-              color: '#172B4D',
+              color: '#172033',
             }}
-            labelStyle={{ color: '#0B1F44', fontWeight: 600 }}
-            formatter={(val: number) => [`${Math.round(val).toLocaleString()} kcal/day`, 'Energy']}
+            labelStyle={{ color: '#102A56', fontWeight: 600, marginBottom: '2px' }}
+            formatter={(val: number) => [`${Math.round(val).toLocaleString()} kcal/day`, 'Target']}
           />
-          <Bar dataKey="kcal" radius={[8, 8, 2, 2]} maxBarSize={58}>
+          <Bar dataKey="kcal" radius={[8, 8, 2, 2]} maxBarSize={52}>
             {data.map((item) => (
               <Cell
                 key={item.name}
                 fill={
                   item.isSelected
-                    ? 'url(#activeBlueBar)'
+                    ? '#2563EB'
                     : item.tone === 'bmr'
                       ? '#CBD5E1'
-                      : 'url(#softBlueBar)'
+                      : '#BFDBFE'
                 }
               />
             ))}

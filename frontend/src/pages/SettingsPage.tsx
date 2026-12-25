@@ -103,7 +103,7 @@ export const SettingsPage: React.FC = () => {
         {/* Profile Summary */}
         <Card className="p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#0B1F44]">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#102A56]">
               <UserCircle2 className="h-4 w-4 text-[#2563EB]" />
               Active Profile
             </div>
@@ -113,21 +113,21 @@ export const SettingsPage: React.FC = () => {
           </div>
           {profile && summary ? (
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="rounded-xl bg-[#F5F9FF] border border-[#DBEAFE] p-3">
+              <div className="rounded-xl bg-[#F8FAFC] border border-[#DBEAFE] p-3">
                 <p className="text-[#64748B]">Name / Sex / Age</p>
-                <p className="mt-1 font-bold text-[#0B1F44] capitalize">
+                <p className="mt-1 font-bold text-[#102A56] capitalize">
                   {profile.name} · {profile.sex} · {profile.age}y
                 </p>
               </div>
-              <div className="rounded-xl bg-[#F5F9FF] border border-[#DBEAFE] p-3">
+              <div className="rounded-xl bg-[#F8FAFC] border border-[#DBEAFE] p-3">
                 <p className="text-[#64748B]">Height</p>
-                <p className="mt-1 font-bold text-[#0B1F44]">
+                <p className="mt-1 font-bold text-[#102A56]">
                   {formatHeight(profile.height_cm, settings.unit_system)}
                 </p>
               </div>
-              <div className="rounded-xl bg-[#F5F9FF] border border-[#DBEAFE] p-3">
+              <div className="rounded-xl bg-[#F8FAFC] border border-[#DBEAFE] p-3">
                 <p className="text-[#64748B]">Current → Target</p>
-                <p className="mt-1 font-bold text-[#0B1F44] tabular-nums">
+                <p className="mt-1 font-bold text-[#102A56] tabular-nums">
                   {formatWeight(profile.weight_kg, settings.unit_system)} →{' '}
                   {formatWeight(profile.target_weight_kg, settings.unit_system)}
                 </p>
@@ -144,7 +144,7 @@ export const SettingsPage: React.FC = () => {
 
         {/* Unit System */}
         <Card className="p-6 space-y-4">
-          <div className="flex items-center gap-2 text-sm font-bold text-[#0B1F44]">
+          <div className="flex items-center gap-2 text-sm font-bold text-[#102A56]">
             <Ruler className="h-4 w-4 text-[#2563EB]" />
             Display Units
           </div>
@@ -164,8 +164,8 @@ export const SettingsPage: React.FC = () => {
                 onClick={() => handleUnitChange(opt.id)}
                 className={`rounded-xl border p-4 text-left transition-all cursor-pointer ${
                   settings.unit_system === opt.id
-                    ? 'border-[#2563EB] bg-[#EFF6FF] text-[#0B1F44]'
-                    : 'border-[#E2E8F0] bg-white text-[#64748B] hover:border-[#BFDBFE] hover:bg-[#F5F9FF]'
+                    ? 'border-[#2563EB] bg-[#EFF6FF] text-[#102A56]'
+                    : 'border-[#E8EDF5] bg-white text-[#64748B] hover:border-[#BFDBFE] hover:bg-[#F8FAFC]'
                 }`}
               >
                 <p className="text-sm font-bold">{opt.title}</p>
@@ -177,7 +177,7 @@ export const SettingsPage: React.FC = () => {
 
         {/* Data Management */}
         <Card className="p-6 space-y-4">
-          <div className="flex items-center gap-2 text-sm font-bold text-[#0B1F44]">
+          <div className="flex items-center gap-2 text-sm font-bold text-[#102A56]">
             <Database className="h-4 w-4 text-[#2563EB]" />
             Database & Backup Management
           </div>
@@ -198,7 +198,7 @@ export const SettingsPage: React.FC = () => {
             </Button>
           </div>
 
-          <div className="pt-4 border-t border-[#E2E8F0]">
+          <div className="pt-4 border-t border-[#E8EDF5]">
             {!confirmReset ? (
               <Button variant="danger" size="sm" onClick={() => setConfirmReset(true)}>
                 <Trash2 className="h-3.5 w-3.5" />
@@ -221,9 +221,9 @@ export const SettingsPage: React.FC = () => {
         </Card>
 
         {/* Scientific Integrity */}
-        <Card className="p-6 space-y-3 bg-[#F5F9FF] border-[#DBEAFE]">
+        <Card className="p-6 space-y-3 bg-[#F8FAFC] border-[#DBEAFE]">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#0B1F44]">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#102A56]">
               <ShieldCheck className="h-4 w-4 text-[#16A34A]" />
               About {BRAND_NAME} · Scientific Methodology & Safety
             </div>
@@ -231,11 +231,11 @@ export const SettingsPage: React.FC = () => {
           </div>
           <ul className="space-y-2 text-xs text-[#64748B] leading-relaxed list-disc pl-4">
             <li>
-              <strong className="text-[#0B1F44]">BMR:</strong> Mifflin-St Jeor (1990) resting energy
+              <strong className="text-[#102A56]">BMR:</strong> Mifflin-St Jeor (1990) resting energy
               equation — validated for modern adult populations.
             </li>
             <li>
-              <strong className="text-[#0B1F44]">Non-Exercise TDEE:</strong> Activity multipliers
+              <strong className="text-[#102A56]">Non-Exercise TDEE:</strong> Activity multipliers
               represent baseline daily movement (NEAT/TEF) only; planned weekly workouts are added as{' '}
               <code className="rounded bg-white px-1 py-0.5 text-[#2563EB]">
                 Weekly Calories ÷ 7
@@ -243,12 +243,12 @@ export const SettingsPage: React.FC = () => {
               to prevent double-counting.
             </li>
             <li>
-              <strong className="text-[#0B1F44]">Safety Floors:</strong> Targets below BMR or
+              <strong className="text-[#102A56]">Safety Floors:</strong> Targets below BMR or
               general minimum guidelines (1,200 kcal female / 1,500 kcal male) trigger explicit
               warnings.
             </li>
             <li>
-              <strong className="text-[#0B1F44]">Wearable Accuracy:</strong> Fitness trackers can
+              <strong className="text-[#102A56]">Wearable Accuracy:</strong> Fitness trackers can
               overestimate exercise burn by 15–30%. Adjust intake based on real multi-week weight
               trends.
             </li>

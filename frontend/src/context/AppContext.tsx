@@ -1,12 +1,23 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { ApiError, api, type ApiErrorKind } from '../lib/api';
 import { BRAND_NAME } from '../lib/brand';
+import {
+  createEmptyCheckIn,
+  loadAllCheckIns,
+  loadCheckInGoals,
+  saveAllCheckIns,
+  saveCheckInGoals,
+} from '../lib/checkins';
 import { todayISO } from '../lib/format';
 import type {
   ActivityMeta,
   CalculationSummary,
+  CheckInGoals,
+  DailyCheckIn,
+  ExportPayload,
   FoodsResponse,
   GoalType,
+  MealType,
   PageRoute,
   ProfilePayload,
   UserProfile,
@@ -44,11 +55,22 @@ interface AppContextValue {
   summary: CalculationSummary | null;
   weights: WeightsResponse | null;
   todayFoods: FoodsResponse | null;
+  history: ExportPayload | null;
+  historyLoading: boolean;
   activityMeta: ActivityMeta[];
+  checkIns: Record<string, DailyCheckIn>;
+  checkInGoals: CheckInGoals;
+  getCheckIn: (dateISO: string) => DailyCheckIn;
+  updateCheckIn: (dateISO: string, patch: Partial<Omit<DailyCheckIn, 'updated_at'>>) => void;
+  updateCheckInGoals: (patch: Partial<CheckInGoals>) => void;
+  quickLogMeal: MealType | null;
+  requestQuickAddFood: (meal?: MealType) => void;
+  clearQuickLogMeal: () => void;
   refreshAll: () => Promise<void>;
   checkConnection: () => Promise<boolean>;
   refreshWeights: () => Promise<void>;
   refreshTodayFoods: () => Promise<void>;
+  refreshHistory: () => Promise<void>;
   saveProfile: (payload: ProfilePayload) => Promise<void>;
   switchGoal: (goal: GoalType) => Promise<void>;
   updateSettings: (patch: Partial<Omit<UserSettings, 'id' | 'updated_at'>>) => Promise<void>;
@@ -77,8 +99,10 @@ const VALID_ROUTES: PageRoute[] = [
   'dashboard',
   'calculator',
   'macros',
+  'activity',
   'weights',
   'foods',
+  'analytics',
   'settings',
 ];
 
@@ -102,7 +126,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [summary, setSummary] = useState<CalculationSummary | null>(null);
   const [weights, setWeights] = useState<WeightsResponse | null>(null);
   const [todayFoods, setTodayFoods] = useState<FoodsResponse | null>(null);
+  const [history, setHistory] = useState<ExportPayload | null>(null);
+  const [historyLoading, setHistoryLoading] = useState(false);
   const [activityMeta, setActivityMeta] = useState<ActivityMeta[]>([]);
+  const [checkIns, setCheckIns] = useState<Record<string, DailyCheckIn>>(() => loadAllCheckIns());
+  const [checkInGoals, setCheckInGoals] = useState<CheckInGoals>(() => loadCheckInGoals());
+  const [quickLogMeal, setQuickLogMeal] = useState<MealType | null>(null);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   const toast = useCallback((message: string, tone: ToastMessage['tone'] = 'success') => {
@@ -123,6 +152,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  const requestQuickAddFood = useCallback(
+    (meal: MealType = 'breakfast') => {
+      setQuickLogMeal(meal);
+      if (route !== 'foods') {
+        navigate('foods');
+      }
+    },
+    [navigate, route]
+  );
+
+  const clearQuickLogMeal = useCallback(() => {
+    setQuickLogMeal(null);
+  }, []);
+
   useEffect(() => {
     const onHash = () => {
       const r = readHashRoute();
@@ -130,6 +173,37 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  const getCheckIn = useCallback(
+    (dateISO: string): DailyCheckIn => checkIns[dateISO] || createEmptyCheckIn(),
+    [checkIns]
+  );
+
+  const updateCheckIn = useCallback(
+    (dateISO: string, patch: Partial<Omit<DailyCheckIn, 'updated_at'>>) => {
+      setCheckIns((prev) => {
+        const current = prev[dateISO] || createEmptyCheckIn();
+        const nextEntry: DailyCheckIn = {
+          ...current,
+          ...patch,
+          updated_at: new Date().toISOString(),
+        };
+        if (nextEntry.water_ml < 0) nextEntry.water_ml = 0;
+        const nextMap = { ...prev, [dateISO]: nextEntry };
+        saveAllCheckIns(nextMap);
+        return nextMap;
+      });
+    },
+    []
+  );
+
+  const updateCheckInGoals = useCallback((patch: Partial<CheckInGoals>) => {
+    setCheckInGoals((prev) => {
+      const next = { ...prev, ...patch };
+      saveCheckInGoals(next);
+      return next;
+    });
   }, []);
 
   const checkConnection = useCallback(async (): Promise<boolean> => {
@@ -145,15 +219,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, []);
 
+  const refreshHistory = useCallback(async () => {
+    setHistoryLoading(true);
+    try {
+      const data = await api.exportData();
+      setHistory(data);
+    } catch {
+      // Keep previous cached history if transient failure occurs
+    } finally {
+      setHistoryLoading(false);
+    }
+  }, []);
+
   const refreshWeights = useCallback(async () => {
     const data = await api.getWeights();
     setWeights(data);
-  }, []);
+    void refreshHistory();
+  }, [refreshHistory]);
 
   const refreshTodayFoods = useCallback(async () => {
     const data = await api.getFoods(todayISO());
     setTodayFoods(data);
-  }, []);
+    void refreshHistory();
+  }, [refreshHistory]);
 
   const refreshAll = useCallback(async () => {
     setLoading(true);
@@ -198,6 +286,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           setRoute('welcome');
         }
       }
+
+      if (profileRes.exists) {
+        void refreshHistory();
+      } else {
+        setHistory(null);
+      }
     } catch (err) {
       setConnectionStatus('disconnected');
       if (err instanceof ApiError) {
@@ -224,7 +318,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [refreshHistory]);
 
   useEffect(() => {
     void refreshAll();
@@ -237,9 +331,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setProfile(res.profile);
       setSettings(res.settings);
       setSummary(res.summary);
-      await Promise.all([refreshWeights(), refreshTodayFoods()]);
+      const [wData, fData] = await Promise.all([api.getWeights(), api.getFoods(todayISO())]);
+      setWeights(wData);
+      setTodayFoods(fData);
+      void refreshHistory();
     },
-    [refreshWeights, refreshTodayFoods]
+    [refreshHistory]
   );
 
   const switchGoal = useCallback(
@@ -248,10 +345,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setProfile(res.profile);
       setSettings(res.settings);
       setSummary(res.summary);
-      await refreshTodayFoods();
+      const fData = await api.getFoods(todayISO());
+      setTodayFoods(fData);
       toast('Active goal updated & targets recalculated.');
     },
-    [refreshTodayFoods, toast]
+    [toast]
   );
 
   const updateSettings = useCallback(
@@ -259,9 +357,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const res = await api.updateSettings(patch);
       setSettings(res.settings);
       if (res.summary) setSummary(res.summary);
-      await refreshTodayFoods();
+      const fData = await api.getFoods(todayISO());
+      setTodayFoods(fData);
     },
-    [refreshTodayFoods]
+    []
   );
 
   return (
@@ -280,11 +379,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         summary,
         weights,
         todayFoods,
+        history,
+        historyLoading,
         activityMeta,
+        checkIns,
+        checkInGoals,
+        getCheckIn,
+        updateCheckIn,
+        updateCheckInGoals,
+        quickLogMeal,
+        requestQuickAddFood,
+        clearQuickLogMeal,
         refreshAll,
         checkConnection,
         refreshWeights,
         refreshTodayFoods,
+        refreshHistory,
         saveProfile,
         switchGoal,
         updateSettings,

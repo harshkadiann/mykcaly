@@ -195,7 +195,7 @@ export const WeightTrackerPage: React.FC = () => {
         <Card className="p-6 lg:col-span-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div>
-              <h2 className="text-base font-bold text-[#0B1F44]">Weight Progress Graph</h2>
+              <h2 className="text-base font-bold text-[#102A56]">Weight Progress Graph</h2>
               <p className="text-xs text-[#64748B]">
                 Blue area: logged weight · Dashed sky: 3-point moving average · Green line: target
                 weight
@@ -222,7 +222,7 @@ export const WeightTrackerPage: React.FC = () => {
           )}
 
           {trends?.progress_pct !== null && trends?.progress_pct !== undefined && (
-            <div className="mt-5 pt-4 border-t border-[#E2E8F0] space-y-1.5">
+            <div className="mt-5 pt-4 border-t border-[#E8EDF5] space-y-1.5">
               <div className="flex justify-between text-xs text-[#64748B]">
                 <span className="font-medium">Goal Completion Progress</span>
                 <span className="font-bold text-[#16A34A] tabular-nums">{trends.progress_pct}%</span>
@@ -233,7 +233,7 @@ export const WeightTrackerPage: React.FC = () => {
         </Card>
 
         <Card className="p-6 lg:col-span-4">
-          <h2 className="text-base font-bold text-[#0B1F44]">Log Weigh-In</h2>
+          <h2 className="text-base font-bold text-[#102A56]">Log Weigh-In</h2>
           <p className="text-xs text-[#64748B] mt-0.5">
             Logging a newer date automatically updates your profile weight and recalculates calories.
           </p>
@@ -273,7 +273,7 @@ export const WeightTrackerPage: React.FC = () => {
           </form>
 
           <div className="mt-5 rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] p-3.5 text-[11px] text-[#1E3A8A] leading-relaxed">
-            <strong className="text-[#0B1F44]">Pro tip:</strong> Weigh in under consistent
+            <strong className="text-[#102A56]">Pro tip:</strong> Weigh in under consistent
             conditions (morning, after restroom, before eating). Focus on multi-week trends rather
             than daily water-weight fluctuations.
           </div>
@@ -282,8 +282,8 @@ export const WeightTrackerPage: React.FC = () => {
 
       {/* Historical Table */}
       <Card className="overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E2E8F0] bg-[#F5F9FF]">
-          <div className="flex items-center gap-2 text-sm font-bold text-[#0B1F44]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8EDF5] bg-[#F8FAFC]">
+          <div className="flex items-center gap-2 text-sm font-bold text-[#102A56]">
             <Calendar className="h-4 w-4 text-[#2563EB]" />
             Weight History ({entries.length})
           </div>
@@ -296,7 +296,7 @@ export const WeightTrackerPage: React.FC = () => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-white text-[11px] uppercase tracking-wider text-[#64748B] border-b border-[#E2E8F0]">
+              <thead className="bg-white text-[11px] uppercase tracking-wider text-[#64748B] border-b border-[#E8EDF5]">
                 <tr>
                   <th className="px-6 py-3 font-semibold">Date</th>
                   <th className="px-6 py-3 font-semibold">Weight</th>
@@ -305,13 +305,13 @@ export const WeightTrackerPage: React.FC = () => {
                   <th className="px-6 py-3 font-semibold text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0]">
+              <tbody className="divide-y divide-[#E8EDF5]">
                 {[...entries].reverse().map((entry) => (
-                  <tr key={entry.id} className="hover:bg-[#F5F9FF] transition-colors">
-                    <td className="px-6 py-3.5 font-medium text-[#172B4D] whitespace-nowrap">
+                  <tr key={entry.id} className="hover:bg-[#F8FAFC] transition-colors">
+                    <td className="px-6 py-3.5 font-medium text-[#172033] whitespace-nowrap">
                       {formatLongDate(entry.logged_date)}
                     </td>
-                    <td className="px-6 py-3.5 font-bold text-[#0B1F44] tabular-nums whitespace-nowrap">
+                    <td className="px-6 py-3.5 font-bold text-[#102A56] tabular-nums whitespace-nowrap">
                       {formatWeight(entry.weight_kg, unit)}
                     </td>
                     <td className="px-6 py-3.5 font-semibold text-[#2563EB] tabular-nums whitespace-nowrap">

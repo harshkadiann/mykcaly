@@ -19,7 +19,7 @@ export const WeightProgressChart: React.FC<{
   targetWeightKg: number | null;
   unit: UnitSystem;
   height?: number;
-}> = ({ entries, targetWeightKg, unit, height = 300 }) => {
+}> = ({ entries, targetWeightKg, unit, height = 280 }) => {
   const unitLabel = weightUnitLabel(unit);
 
   const data = entries.map((e) => ({
@@ -40,20 +40,21 @@ export const WeightProgressChart: React.FC<{
   return (
     <div style={{ width: '100%', height }}>
       <ResponsiveContainer width="100%" height="100%">
-        <ComposedChart data={data} margin={{ top: 14, right: 20, left: -10, bottom: 4 }}>
+        <ComposedChart data={data} margin={{ top: 14, right: 16, left: -12, bottom: 2 }}>
           <defs>
             <linearGradient id="weightBlueGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#2563EB" stopOpacity={0.22} />
+              <stop offset="5%" stopColor="#2563EB" stopOpacity={0.16} />
               <stop offset="95%" stopColor="#2563EB" stopOpacity={0.01} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#E8EDF5" vertical={false} />
           <XAxis
             dataKey="date"
             stroke="#94A3B8"
             tick={{ fontSize: 11, fill: '#64748B' }}
             axisLine={false}
             tickLine={false}
+            minTickGap={16}
           />
           <YAxis
             domain={[minVal, maxVal]}
@@ -62,18 +63,18 @@ export const WeightProgressChart: React.FC<{
             axisLine={false}
             tickLine={false}
             unit={` ${unitLabel}`}
-            width={64}
+            width={62}
           />
           <Tooltip
             contentStyle={{
               backgroundColor: '#FFFFFF',
-              border: '1px solid #E2E8F0',
+              border: '1px solid #E8EDF5',
               borderRadius: '12px',
-              boxShadow: '0 8px 24px -6px rgba(11, 31, 68, 0.12)',
+              boxShadow: '0 8px 24px -8px rgba(16, 42, 86, 0.14)',
               fontSize: '12px',
-              color: '#172B4D',
+              color: '#172033',
             }}
-            labelStyle={{ color: '#0B1F44', fontWeight: 600, marginBottom: '2px' }}
+            labelStyle={{ color: '#102A56', fontWeight: 600, marginBottom: '2px' }}
             formatter={(val: number, name: string) => [
               `${val} ${unitLabel}`,
               name === 'weight' ? 'Logged Weight' : '3-Point Trend',
@@ -87,14 +88,14 @@ export const WeightProgressChart: React.FC<{
             <ReferenceLine
               y={targetVal}
               stroke="#16A34A"
-              strokeDasharray="5 5"
-              strokeWidth={1.75}
+              strokeDasharray="4 4"
+              strokeWidth={1.5}
               label={{
                 value: `Target ${targetVal} ${unitLabel}`,
                 position: 'insideTopRight',
                 fill: '#16A34A',
                 fontSize: 11,
-                fontWeight: 600,
+                fontWeight: 500,
               }}
             />
           )}
@@ -102,16 +103,16 @@ export const WeightProgressChart: React.FC<{
             type="monotone"
             dataKey="weight"
             stroke="#2563EB"
-            strokeWidth={2.5}
+            strokeWidth={2.25}
             fill="url(#weightBlueGradient)"
-            dot={{ r: 4, fill: '#FFFFFF', stroke: '#2563EB', strokeWidth: 2.2 }}
-            activeDot={{ r: 6, fill: '#2563EB', stroke: '#FFFFFF', strokeWidth: 2.5 }}
+            dot={{ r: 3.5, fill: '#FFFFFF', stroke: '#2563EB', strokeWidth: 2 }}
+            activeDot={{ r: 5.5, fill: '#2563EB', stroke: '#FFFFFF', strokeWidth: 2 }}
           />
           <Line
             type="monotone"
             dataKey="trend"
-            stroke="#60A5FA"
-            strokeWidth={2}
+            stroke="#93C5FD"
+            strokeWidth={1.75}
             strokeDasharray="4 4"
             dot={false}
             activeDot={false}

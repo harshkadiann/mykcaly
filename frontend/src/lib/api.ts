@@ -1,6 +1,7 @@
 import type {
   ActivityMeta,
   CalculationSummary,
+  ExportPayload,
   FoodLogEntry,
   FoodPreset,
   FoodsResponse,
@@ -386,7 +387,7 @@ export const api = {
       method: 'PUT',
       body: JSON.stringify(payload),
     }),
-  exportData: () => request<Record<string, unknown>>('/api/settings/export'),
+  exportData: () => request<ExportPayload>('/api/settings/export'),
   loadSampleHistory: () =>
     request<{
       loaded: boolean;

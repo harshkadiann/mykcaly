@@ -8,8 +8,8 @@ export const MacroDonutChart: React.FC<{ macros: MacroTargets; height?: number }
 }) => {
   const data = [
     { name: 'Protein', value: macros.protein_calories, grams: macros.protein_g, color: '#2563EB' },
-    { name: 'Carbs', value: macros.carbs_calories, grams: macros.carbs_g, color: '#0B1F44' },
-    { name: 'Fat', value: macros.fat_calories, grams: macros.fat_g, color: '#60A5FA' },
+    { name: 'Carbs', value: macros.carbs_calories, grams: macros.carbs_g, color: '#102A56' },
+    { name: 'Fat', value: macros.fat_calories, grams: macros.fat_g, color: '#93C5FD' },
   ];
 
   return (
@@ -22,7 +22,7 @@ export const MacroDonutChart: React.FC<{ macros: MacroTargets; height?: number }
             nameKey="name"
             cx="50%"
             cy="50%"
-            innerRadius="66%"
+            innerRadius="68%"
             outerRadius="88%"
             paddingAngle={3}
             stroke="#FFFFFF"
@@ -35,11 +35,11 @@ export const MacroDonutChart: React.FC<{ macros: MacroTargets; height?: number }
           <Tooltip
             contentStyle={{
               backgroundColor: '#FFFFFF',
-              border: '1px solid #E2E8F0',
+              border: '1px solid #E8EDF5',
               borderRadius: '12px',
-              boxShadow: '0 8px 24px -6px rgba(11, 31, 68, 0.12)',
+              boxShadow: '0 8px 24px -8px rgba(16, 42, 86, 0.14)',
               fontSize: '12px',
-              color: '#172B4D',
+              color: '#172033',
             }}
             formatter={(value: number, _name, item) => [
               `${item.payload.grams}g (${Math.round(value)} kcal)`,
@@ -49,12 +49,10 @@ export const MacroDonutChart: React.FC<{ macros: MacroTargets; height?: number }
         </PieChart>
       </ResponsiveContainer>
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="text-2xl font-bold text-[#0B1F44] tabular-nums">
+        <span className="text-[22px] font-semibold tracking-[-0.02em] text-[#102A56] tabular-nums">
           {macros.target_calories.toLocaleString()}
         </span>
-        <span className="text-[11px] font-medium uppercase tracking-wider text-[#64748B]">
-          kcal / day
-        </span>
+        <span className="text-[11px] font-medium text-[#64748B]">kcal / day</span>
       </div>
     </div>
   );
