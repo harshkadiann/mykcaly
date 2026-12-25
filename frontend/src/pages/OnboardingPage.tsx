@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Activity, ArrowRight, Flame, Info, Save, ShieldCheck, Target, User } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { api } from '../lib/api';
+import { BRAND_NAME } from '../lib/brand';
 import { cmToFeetInches, feetInchesToCm, kgToLb, lbToKg } from '../lib/units';
 import type { ActivityLevel, CalculationSummary, GoalType, Sex, UnitSystem } from '../types';
 import { Badge, Button, Card, Input, SafetyAlertList, SectionHeader } from '../components/ui';
@@ -186,7 +187,7 @@ export const OnboardingPage: React.FC = () => {
         activity_level: activityLevel,
         selected_goal: selectedGoal,
       });
-      toast(profileExists ? 'Profile updated & recalculated.' : 'Profile created! Welcome to CALORIQ.');
+      toast(profileExists ? 'Profile updated & recalculated.' : `Profile created! Welcome to ${BRAND_NAME}.`);
       navigate('dashboard');
     } catch (err) {
       setFormError(err instanceof Error ? err.message : 'Could not save profile.');

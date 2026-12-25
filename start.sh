@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-echo "Starting CALORIQ — Personal Calorie Intelligence..."
+echo "Starting SILYCALY — Personal Calorie Intelligence..."
 
 # Start FastAPI backend
 (
@@ -21,7 +21,7 @@ FRONTEND_PID=$!
 
 cleanup() {
   echo ""
-  echo "Stopping CALORIQ servers..."
+  echo "Stopping SILYCALY servers..."
   kill "$BACKEND_PID" "$FRONTEND_PID" 2>/dev/null || true
 }
 trap cleanup EXIT INT TERM

@@ -1,8 +1,9 @@
 import React from 'react';
-import { AlertTriangle, Flame, RefreshCw } from 'lucide-react';
+import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { AppProvider, useApp } from './context/AppContext';
 import { API_CONFIGURED_LABEL, errorKindLabel } from './lib/api';
-import { Layout } from './components/Layout';
+import { BRAND_NAME, BRAND_NAME_ACCENT, BRAND_NAME_LEAD } from './lib/brand';
+import { BrandMark, Layout } from './components/Layout';
 import { Button } from './components/ui';
 import { WelcomePage } from './pages/WelcomePage';
 import { OnboardingPage } from './pages/OnboardingPage';
@@ -29,10 +30,14 @@ const AppContent: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#F5F9FF] text-[#64748B] gap-4 px-6 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] shadow-card animate-pulse">
-          <Flame className="h-6 w-6 text-[#2563EB]" />
+        <div className="animate-pulse">
+          <BrandMark className="h-12 w-12 rounded-2xl" />
         </div>
         <div className="space-y-1">
+          <div className="font-brand text-lg font-extrabold tracking-[0.06em]">
+            <span className="text-[#0B1F44]">{BRAND_NAME_LEAD}</span>
+            <span className="text-[#2563EB]">{BRAND_NAME_ACCENT}</span>
+          </div>
           <p className="text-sm font-semibold tracking-wide text-[#0B1F44]">{loadingStatus}</p>
           <p className="text-xs text-[#64748B]">
             First connection after sleep on free-tier hosting can take up to 30 seconds.
@@ -61,7 +66,7 @@ const AppContent: React.FC = () => {
               </span>
             )}
           </div>
-          <h2 className="text-lg font-bold text-[#0B1F44]">Unable to Reach Backend API</h2>
+          <h2 className="text-lg font-bold text-[#0B1F44]">Unable to Reach {BRAND_NAME} API</h2>
           <p className="text-sm text-[#64748B] leading-relaxed">{error}</p>
 
           <div className="rounded-xl border border-[#DBEAFE] bg-[#F5F9FF] p-4 text-left text-xs text-[#172B4D] space-y-2.5">
@@ -105,7 +110,7 @@ const AppContent: React.FC = () => {
         <div className="max-w-lg mx-auto py-16 text-center space-y-4">
           <h2 className="text-2xl font-bold text-[#0B1F44]">Complete Your Profile First</h2>
           <p className="text-sm text-[#64748B]">
-            Enter your age, sex, height, weight, and activity level so CALORIQ can calculate your
+            Enter your age, sex, height, weight, and activity level so {BRAND_NAME} can calculate your
             personalized metabolic targets.
           </p>
           <Button onClick={() => navigate('onboarding')}>Start Profile Setup</Button>

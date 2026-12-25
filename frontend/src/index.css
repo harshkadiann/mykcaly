@@ -2,6 +2,7 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --color-bg-primary: #ffffff;
   --color-bg-secondary: #f5f9ff;
   --color-blue-primary: #2563eb;
@@ -56,8 +57,12 @@
   box-shadow: 0 2px 8px -2px rgba(37, 99, 235, 0.4), 0 1px 2px rgba(11, 31, 68, 0.08);
 }
 
+.font-brand {
+  font-family: var(--font-display);
+}
+
 /* Clean blue range slider */
-input[type="range"].caloriq-slider {
+input[type="range"].silycaly-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
@@ -68,7 +73,7 @@ input[type="range"].caloriq-slider {
   cursor: pointer;
 }
 
-input[type="range"].caloriq-slider::-webkit-slider-thumb {
+input[type="range"].silycaly-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 18px;
@@ -80,12 +85,12 @@ input[type="range"].caloriq-slider::-webkit-slider-thumb {
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-input[type="range"].caloriq-slider::-webkit-slider-thumb:hover {
+input[type="range"].silycaly-slider::-webkit-slider-thumb:hover {
   transform: scale(1.1);
   box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.25), 0 2px 8px rgba(11, 31, 68, 0.2);
 }
 
-input[type="range"].caloriq-slider::-moz-range-thumb {
+input[type="range"].silycaly-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;

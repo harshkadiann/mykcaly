@@ -1,1 +1,1 @@
-"""CALORIQ backend application package."""
+"""SILYCALY backend application package."""

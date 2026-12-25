@@ -187,7 +187,7 @@ export const MacroPage: React.FC = () => {
                 </div>
                 <input
                   type="range"
-                  className="caloriq-slider"
+                  className="silycaly-slider"
                   min={1.2}
                   max={2.6}
                   step={0.1}
@@ -213,7 +213,7 @@ export const MacroPage: React.FC = () => {
                 </div>
                 <input
                   type="range"
-                  className="caloriq-slider"
+                  className="silycaly-slider"
                   min={20}
                   max={40}
                   step={1}
@@ -269,7 +269,7 @@ export const MacroPage: React.FC = () => {
                   </div>
                   <input
                     type="range"
-                    className="caloriq-slider"
+                    className="silycaly-slider"
                     min={10}
                     max={65}
                     step={1}

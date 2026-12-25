@@ -1,4 +1,4 @@
-"""FastAPI application entrypoint for CALORIQ — Personal Calorie Intelligence."""
+"""FastAPI application entrypoint for SILYCALY — Personal Calorie Intelligence."""
 
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ def _get_allowed_origins() -> list[str]:
 async def lifespan(_: FastAPI):
     init_db()
     logger.info(
-        "CALORIQ API started | db_backend=%s | cors_origins=%d",
+        "SILYCALY API started | db_backend=%s | cors_origins=%d",
         get_db_backend_name(),
         len(_get_allowed_origins()),
     )
@@ -64,7 +64,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(
-    title="CALORIQ API",
+    title="SILYCALY API",
     description="Scientifically grounded personal calorie, metabolism, macro, weight, and food tracking API.",
     version="1.0.0",
     lifespan=lifespan,
@@ -118,7 +118,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
 def health():
     return {
         "status": "healthy",
-        "service": "CALORIQ API",
+        "service": "SILYCALY API",
     }
 
 
@@ -126,7 +126,7 @@ def health():
 def api_health():
     return {
         "status": "healthy",
-        "service": "CALORIQ API",
+        "service": "SILYCALY API",
         "database": get_db_backend_name(),
         "ephemeral_warning": is_ephemeral_sqlite_warning(),
         "version": "1.0.0",

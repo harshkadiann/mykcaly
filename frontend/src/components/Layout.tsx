@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   Activity,
   Calculator,
-  Flame,
   LayoutDashboard,
   LineChart,
   Menu,
@@ -13,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { BRAND_NAME, BRAND_NAME_ACCENT, BRAND_NAME_LEAD, BRAND_TAGLINE } from '../lib/brand';
 import { goalLabel } from '../lib/format';
 import type { PageRoute } from '../types';
 import { Badge, ToastContainer } from './ui';
@@ -32,19 +32,51 @@ const NAV_ITEMS: NavItem[] = [
   { route: 'settings', label: 'Settings', icon: <Settings className="h-4 w-4" /> },
 ];
 
-export const BrandLogo: React.FC<{ onClick?: () => void }> = ({ onClick }) => (
+export const BrandMark: React.FC<{ className?: string }> = ({ className = 'h-9 w-9' }) => (
+  <span
+    className={`relative inline-flex shrink-0 items-center justify-center rounded-xl bg-[#2563EB] shadow-blue-btn ${className}`}
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 64 64" fill="none" className="h-[72%] w-[72%]">
+      <path
+        d="M41.5 23.5C41.5 19.91 37.39 17 32 17C26.61 17 22.5 19.91 22.5 23.5C22.5 27.2 26.1 29.05 32 30.45C37.9 31.85 41.5 33.8 41.5 37.75C41.5 41.76 37.25 45 32 45C26.75 45 22.5 41.98 22.5 38.25"
+        stroke="#FFFFFF"
+        strokeWidth="6.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="44" cy="18" r="3" fill="#DBEAFE" />
+    </svg>
+  </span>
+);
+
+export const BrandLogo: React.FC<{ onClick?: () => void; compact?: boolean }> = ({
+  onClick,
+  compact = false,
+}) => (
   <button
+    type="button"
     onClick={onClick}
     className="flex items-center gap-2.5 text-left cursor-pointer group focus:outline-none"
+    aria-label={BRAND_NAME}
   >
-    <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[#2563EB] shadow-blue-btn transition-transform group-hover:scale-105">
-      <Flame className="h-5 w-5 text-white" strokeWidth={2.2} />
-    </div>
+    <BrandMark
+      className={`${compact ? 'h-8 w-8 rounded-lg' : 'h-9 w-9 rounded-xl'} transition-transform group-hover:scale-105`}
+    />
     <div className="leading-none">
-      <div className="text-[15px] font-bold tracking-[0.1em] text-[#0B1F44]">CALORIQ</div>
-      <div className="mt-0.5 text-[10px] font-semibold tracking-wider text-[#64748B] uppercase">
-        Calorie Intelligence
+      <div
+        className={`font-brand font-extrabold tracking-[0.06em] ${
+          compact ? 'text-[14px]' : 'text-[16px]'
+        }`}
+      >
+        <span className="text-[#0B1F44]">{BRAND_NAME_LEAD}</span>
+        <span className="text-[#2563EB]">{BRAND_NAME_ACCENT}</span>
       </div>
+      {!compact && (
+        <div className="mt-0.5 text-[9.5px] font-semibold tracking-[0.12em] text-[#64748B] uppercase">
+          {BRAND_TAGLINE}
+        </div>
+      )}
     </div>
   </button>
 );
@@ -204,7 +236,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       {/* Main Content Shell */}
       <div className="flex-1 flex flex-col lg:pl-64 min-w-0">
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-[#E2E8F0] bg-white/90 backdrop-blur-md px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <button
               onClick={() => setMobileOpen(true)}
               className="lg:hidden rounded-lg p-2 text-[#64748B] hover:bg-[#EFF6FF] hover:text-[#2563EB] cursor-pointer"
@@ -212,7 +244,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className="hidden sm:flex items-center gap-2 text-xs text-[#64748B]">
+            <div className="lg:hidden">
+              <BrandLogo compact onClick={() => navigate('dashboard')} />
+            </div>
+            <div className="hidden lg:flex items-center gap-2 text-xs text-[#64748B]">
               <button
                 type="button"
                 onClick={() => void checkConnection()}
@@ -265,6 +300,16 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           <div key={route} className="animate-fade-in">
             {children}
           </div>
+          <footer className="mt-10 pt-5 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#64748B]">
+            <span className="font-brand font-bold tracking-[0.06em]">
+              <span className="text-[#0B1F44]">{BRAND_NAME_LEAD}</span>
+              <span className="text-[#2563EB]">{BRAND_NAME_ACCENT}</span>
+              <span className="ml-2 font-sans font-normal tracking-normal text-[#64748B]">
+                · {BRAND_TAGLINE}
+              </span>
+            </span>
+            <span>Educational metabolic estimates, not medical advice.</span>
+          </footer>
         </main>
       </div>
 

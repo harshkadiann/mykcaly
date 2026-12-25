@@ -85,7 +85,7 @@ def export_all_data():
         weights = [dict(r) for r in conn.execute("SELECT * FROM weight_logs ORDER BY logged_date ASC").fetchall()]
         foods = [dict(r) for r in conn.execute("SELECT * FROM food_logs ORDER BY logged_date ASC, id ASC").fetchall()]
         return {
-            "app": "CALORIQ",
+            "app": "SILYCALY",
             "profile": dict(profile) if profile else None,
             "settings": dict(settings),
             "weight_logs": weights,

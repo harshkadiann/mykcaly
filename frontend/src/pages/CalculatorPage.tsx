@@ -287,7 +287,7 @@ export const CalculatorPage: React.FC = () => {
             </div>
             <input
               type="range"
-              className="caloriq-slider"
+              className="silycaly-slider"
               min={5}
               max={30}
               step={0.5}
@@ -317,7 +317,7 @@ export const CalculatorPage: React.FC = () => {
             </div>
             <input
               type="range"
-              className="caloriq-slider"
+              className="silycaly-slider"
               min={2}
               max={20}
               step={0.5}

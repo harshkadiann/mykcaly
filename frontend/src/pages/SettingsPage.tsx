@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { api } from '../lib/api';
+import { BRAND_NAME, BRAND_VERSION } from '../lib/brand';
 import { goalLabel } from '../lib/format';
 import { formatHeight, formatWeight } from '../lib/units';
 import type { UnitSystem } from '../types';
@@ -47,10 +48,10 @@ export const SettingsPage: React.FC = () => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `caloriq-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `silycaly-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      toast('Exported your complete CALORIQ data backup.');
+      toast(`Exported your complete ${BRAND_NAME} data backup.`);
     } catch {
       toast('Export failed.', 'error');
     }
@@ -181,7 +182,7 @@ export const SettingsPage: React.FC = () => {
             Database & Backup Management
           </div>
           <p className="text-xs text-[#64748B] leading-relaxed">
-            Your profile, weight history, and food logs are stored persistently via the CALORIQ API
+            Your profile, weight history, and food logs are stored persistently via the {BRAND_NAME} API
             (PostgreSQL in production via{' '}
             <code className="rounded bg-[#EFF6FF] px-1.5 py-0.5 text-[#2563EB]">DATABASE_URL</code>{' '}
             or local SQLite in development).
@@ -224,9 +225,9 @@ export const SettingsPage: React.FC = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-sm font-bold text-[#0B1F44]">
               <ShieldCheck className="h-4 w-4 text-[#16A34A]" />
-              Scientific Methodology & Safety
+              About {BRAND_NAME} · Scientific Methodology & Safety
             </div>
-            <Badge tone="blue">v1.0</Badge>
+            <Badge tone="blue">{BRAND_VERSION}</Badge>
           </div>
           <ul className="space-y-2 text-xs text-[#64748B] leading-relaxed list-disc pl-4">
             <li>

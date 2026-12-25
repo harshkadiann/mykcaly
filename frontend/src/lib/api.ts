@@ -23,7 +23,7 @@ function resolveApiBaseUrl(): string {
 }
 
 /**
- * Centralized base URL for every CALORIQ API call.
+ * Centralized base URL for every SILYCALY API call.
  * - Development: VITE_API_BASE_URL (defaults to http://127.0.0.1:8000)
  * - Production:  VITE_API_BASE_URL (e.g. https://mykcaly-1.onrender.com)
  */

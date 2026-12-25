@@ -10,6 +10,7 @@ import {
   Utensils,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { BRAND_NAME } from '../lib/brand';
 import { BrandLogo } from '../components/Layout';
 import { Badge, Button, Card } from '../components/ui';
 
@@ -76,7 +77,7 @@ export const WelcomePage: React.FC = () => {
           </h1>
 
           <p className="mt-6 text-base sm:text-lg text-[#64748B] leading-relaxed max-w-2xl mx-auto">
-            CALORIQ calculates your basal metabolic rate, true non-exercise TDEE, and personalized
+            {BRAND_NAME} calculates your basal metabolic rate, true non-exercise TDEE, and personalized
             calorie & macronutrient targets for fat loss, maintenance, or lean muscle gain — with
             built-in safety checks and live progress tracking.
           </p>
@@ -166,7 +167,7 @@ export const WelcomePage: React.FC = () => {
         </div>
 
         <p className="mt-12 text-center text-xs text-[#64748B]">
-          CALORIQ provides educational metabolic estimates, not medical advice.
+          {BRAND_NAME} provides educational metabolic estimates, not medical advice.
         </p>
       </main>
     </div>

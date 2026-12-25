@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { ApiError, api, type ApiErrorKind } from '../lib/api';
+import { BRAND_NAME } from '../lib/brand';
 import { todayISO } from '../lib/format';
 import type {
   ActivityMeta,
@@ -91,7 +92,7 @@ const AppContext = createContext<AppContextValue | undefined>(undefined);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [route, setRoute] = useState<PageRoute>(() => readHashRoute() || 'welcome');
   const [loading, setLoading] = useState(true);
-  const [loadingStatus, setLoadingStatus] = useState('Connecting to CALORIQ API...');
+  const [loadingStatus, setLoadingStatus] = useState(`Connecting to ${BRAND_NAME} API...`);
   const [error, setError] = useState<string | null>(null);
   const [errorDetail, setErrorDetail] = useState<ConnectionErrorDetail | null>(null);
   const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>('loading');
@@ -159,7 +160,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setError(null);
     setErrorDetail(null);
     setConnectionStatus('loading');
-    setLoadingStatus('Connecting to CALORIQ API...');
+    setLoadingStatus(`Connecting to ${BRAND_NAME} API...`);
 
     try {
       const health = await api.checkHealthWithRetry((msg) => setLoadingStatus(msg));
@@ -169,7 +170,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           200,
           'invalid_json',
           '/health',
-          'Confirm the deployed backend is the CALORIQ FastAPI service.'
+          `Confirm the deployed backend is the ${BRAND_NAME} FastAPI service.`
         );
       }
       setConnectionStatus('connected');
@@ -209,7 +210,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           hint: err.hint,
         });
       } else {
-        const message = err instanceof Error ? err.message : 'Unable to connect to CALORIQ API server.';
+        const message =
+          err instanceof Error ? err.message : `Unable to connect to ${BRAND_NAME} API server.`;
         setError(message);
         setErrorDetail({
           kind: 'network',

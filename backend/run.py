@@ -1,4 +1,4 @@
-"""Run the CALORIQ FastAPI server locally or in production."""
+"""Run the SILYCALY FastAPI server locally or in production."""
 
 import os
 

@@ -1,4 +1,4 @@
-"""Unit and API integration tests for CALORIQ calculation engine and backend."""
+"""Unit and API integration tests for SILYCALY calculation engine and backend."""
 
 from __future__ import annotations
 
@@ -219,12 +219,12 @@ def test_full_api_lifecycle(client: TestClient):
     # Health endpoints (/health required for production + /api/health)
     rh = client.get("/health")
     assert rh.status_code == 200
-    assert rh.json() == {"status": "healthy", "service": "CALORIQ API"}
+    assert rh.json() == {"status": "healthy", "service": "SILYCALY API"}
 
     r = client.get("/api/health")
     assert r.status_code == 200
     assert r.json()["status"] == "healthy"
-    assert r.json()["service"] == "CALORIQ API"
+    assert r.json()["service"] == "SILYCALY API"
 
     # Unknown API route must return JSON 404 (not SPA HTML)
     nf = client.get("/api/does-not-exist")
@@ -312,7 +312,7 @@ def test_full_api_lifecycle(client: TestClient):
 
     # Export works
     exp = client.get("/api/settings/export").json()
-    assert exp["app"] == "CALORIQ"
+    assert exp["app"] == "SILYCALY"
     assert exp["profile"]["name"] == "Alex"
 
     # Reset clears profile

@@ -135,13 +135,13 @@ def test_cors_rejects_untrusted_origin(client: TestClient):
 def test_health_endpoints_exact_contract(client: TestClient):
     r = client.get("/health")
     assert r.status_code == 200
-    assert r.json() == {"status": "healthy", "service": "CALORIQ API"}
+    assert r.json() == {"status": "healthy", "service": "SILYCALY API"}
 
     r2 = client.get("/api/health")
     assert r2.status_code == 200
     body = r2.json()
     assert body["status"] == "healthy"
-    assert body["service"] == "CALORIQ API"
+    assert body["service"] == "SILYCALY API"
     assert body["database"] in ("sqlite", "postgresql")
     assert "ephemeral_warning" in body
     assert "version" in body

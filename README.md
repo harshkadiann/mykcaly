@@ -1,4 +1,4 @@
-# CALORIQ — Personal Calorie Intelligence
+# SILYCALY — Personal Calorie Intelligence
 
 A scientifically grounded, full-stack personal calorie, metabolism, macronutrient, weight, and food tracking web application.
 
@@ -27,7 +27,7 @@ A scientifically grounded, full-stack personal calorie, metabolism, macronutrien
 ## Tech Stack
 
 - **Frontend:** React 19, TypeScript, Tailwind CSS v4, Recharts, Lucide Icons, Vite
-- **Backend:** FastAPI, Pydantic v2, SQLite (WAL mode)
+- **Backend:** FastAPI, Pydantic v2, PostgreSQL (production via `DATABASE_URL`) / SQLite (local development, WAL mode)
 - **Tests:** Pytest (unit + end-to-end API integration tests)
 
 ## Running Locally
